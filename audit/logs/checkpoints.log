@@ -1,0 +1,49 @@
+=== CHECKPOINT M1 ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu
+plugins: anyio-4.12.1
+collecting ... collected 1 item
+
+clawhunt_tasks/task_17071_iiot_harbor/milestones/checkpoints/test_m1.py::test_checkpoint_m1 PASSED [100%]
+
+============================== 1 passed in 0.12s ==============================
+
+=== CHECKPOINT M2 ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+clawhunt_tasks/task_17071_iiot_harbor/milestones/checkpoints/test_m2.py::test_checkpoint_m2_alerts PASSED [ 50%]
+clawhunt_tasks/task_17071_iiot_harbor/milestones/checkpoints/test_m2.py::test_checkpoint_m2_rollup PASSED [100%]
+
+============================== 2 passed in 0.13s ==============================
+
+=== CHECKPOINT M3 ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu
+plugins: anyio-4.12.1
+collecting ... collected 1 item
+
+clawhunt_tasks/task_17071_iiot_harbor/milestones/checkpoints/test_m3.py::test_checkpoint_m3 PASSED [100%]
+
+============================== 1 passed in 0.44s ==============================
+
+=== CHECKPOINT M4 ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+clawhunt_tasks/task_17071_iiot_harbor/milestones/checkpoints/test_m4.py::test_checkpoint_m4_compaction_and_crash PASSED [ 50%]
+clawhunt_tasks/task_17071_iiot_harbor/milestones/checkpoints/test_m4.py::test_checkpoint_m4_sla PASSED [100%]
+
+============================== 2 passed in 0.37s ==============================

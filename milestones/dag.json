@@ -1,0 +1,70 @@
+{
+  "task_id": 17071,
+  "sub_id": "#08058",
+  "title": "EdgeTelemetry-IIoT Performance & Capacity Engineering",
+  "estimated_total_hours": "13-18 hours (Ultra Long Horizon human senior engineer benchmark)",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "WAL Storage, Covering Indexes & Idempotent Batching",
+      "depends_on": [],
+      "files": ["app/storage.py"],
+      "estimated_hours": 3.5,
+      "checkpoint": "milestones/checkpoints/test_m1.py",
+      "exit_criteria": [
+        "SQLite journal_mode is WAL with synchronous=NORMAL",
+        "DB-enforced UNIQUE(device_id, seq_no) and alerts(alert_id) primary key",
+        "Covering index on readings(device_id, metric, ts_ms, value) used by EXPLAIN QUERY PLAN",
+        "250-event batch executes <= 10 SQL statements"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Incremental Sliding-Window Rollup & Deduplicated Alert Engine",
+      "depends_on": ["M1"],
+      "files": ["app/rollup.py", "app/alerts.py"],
+      "estimated_hours": 4.0,
+      "checkpoint": "milestones/checkpoints/test_m2.py",
+      "exit_criteria": [
+        "Per-(device_id, metric) bounded sliding-window ring buffer fed by M1-deduplicated readings",
+        "Matches brute-force oracle within 1e-5 for count, mean, min, max, nearest-rank p95, and rate_of_change",
+        "Preserves exact WARNING/CRITICAL/immediate-spike/hysteresis-RECOVERY semantics",
+        "120 hot queries complete in < 150ms without full-table scans"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Bounded-Memory Backpressure & Deterministic Disk Spillover",
+      "depends_on": ["M2"],
+      "files": ["app/ingest.py"],
+      "estimated_hours": 3.5,
+      "checkpoint": "milestones/checkpoints/test_m3.py",
+      "exit_criteria": [
+        "Eliminates unbounded raw history caching in RAM",
+        "Enforces queue_high_watermark <= max_memory_events under burst loads",
+        "Spills overflow atomically (.tmp -> rename) to spillover_dir and drains FIFO with zero dropped events",
+        "Alert output matches non-spilled execution 100% with bounded RSS"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Hot/Cold Tiered Compaction & Crash-Safe Idempotent Replay",
+      "depends_on": ["M1", "M3"],
+      "files": ["app/storage.py", "app/ingest.py", "app/alerts.py"],
+      "estimated_hours": 4.5,
+      "checkpoint": "milestones/checkpoints/test_m4.py",
+      "exit_criteria": [
+        "compact(cutoff_ts_ms) atomically rolls raw rows into 60s cold_rollups and prunes raw rows",
+        "query_window_rollup transparently queries cold_rollups when raw rows are compacted",
+        "Alert streak checkpoints persist atomically with readings/alerts",
+        "recover_from_crash() replays uncommitted spillover segments idempotently across restart with zero lost/duplicate rows or alerts"
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2", "reason": "Incremental state machine requires M1-deduplicated ordered writes so retries never corrupt window sums or breach streaks."},
+    {"from": "M2", "to": "M3", "reason": "Bounded-memory spillover flush cadence coordinates with M2 incremental evaluation to preserve exact alert sequencing."},
+    {"from": "M1", "to": "M4", "reason": "Compaction and recovery rely on M1 WAL transactions, unique keys, and atomic processed_spills/alert_checkpoints tables."},
+    {"from": "M3", "to": "M4", "reason": "Crash recovery replays M3 atomic spillover segments and cleans up interrupted .tmp fragments."}
+  ]
+}

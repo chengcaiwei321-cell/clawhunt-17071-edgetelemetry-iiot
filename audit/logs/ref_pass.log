@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_functional_alert_semantics_and_dedup PASSED [ 16%]
+clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget PASSED [ 33%]
+clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m2_incremental_rollup_oracle_and_speed PASSED [ 50%]
+clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover PASSED [ 66%]
+clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery PASSED [ 83%]
+clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness PASSED [100%]
+
+============================== 6 passed in 0.89s ==============================

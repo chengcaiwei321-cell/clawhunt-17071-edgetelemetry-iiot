@@ -1,0 +1,183 @@
+{
+  "task_id": 17071,
+  "total_mutants": 15,
+  "killed": 15,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "threshold_pct": 90.0,
+  "passed": true,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "file": "storage.py",
+      "description": "Revert SQLite journal_mode from WAL back to DELETE",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2354.3,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-02",
+      "file": "storage.py",
+      "description": "Drop DB-level UNIQUE(device_id, seq_no) constraint",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1598.9,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-03",
+      "file": "storage.py",
+      "description": "Remove covering composite index idx_readings_dev_metric_ts_val",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1319.0,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-04",
+      "file": "storage.py",
+      "description": "Replace batched executemany with per-row INSERT execute loop",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1496.6,
+      "failed_tests": [
+        "test_m1_wal_indexes_and_sql_budget"
+      ]
+    },
+    {
+      "id": "MUT-05",
+      "file": "storage.py",
+      "description": "Skip deleting compacted raw rows in compact()",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1517.4,
+      "failed_tests": [
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-06",
+      "file": "storage.py",
+      "description": "Break cold_rollups historical lookup (always return None)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1456.2,
+      "failed_tests": [
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-07",
+      "file": "rollup.py",
+      "description": "Off-by-one boundary error on window inclusion (strict > instead of >=)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1431.7,
+      "failed_tests": [
+        "test_end_to_end_capacity_sla_and_dynamic_freshness",
+        "test_functional_alert_semantics_and_dedup",
+        "test_m2_incremental_rollup_oracle_and_speed"
+      ]
+    },
+    {
+      "id": "MUT-08",
+      "file": "rollup.py",
+      "description": "Corrupt P95 percentile calculation (use median 0.50 instead of 0.95)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1442.8,
+      "failed_tests": [
+        "test_functional_alert_semantics_and_dedup",
+        "test_m2_incremental_rollup_oracle_and_speed"
+      ]
+    },
+    {
+      "id": "MUT-09",
+      "file": "rollup.py",
+      "description": "Disable incremental hot cache fast-path (force DB fallback every query)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1543.0,
+      "failed_tests": [
+        "test_m2_incremental_rollup_oracle_and_speed"
+      ]
+    },
+    {
+      "id": "MUT-10",
+      "file": "alerts.py",
+      "description": "Break sustained warning breach count (trigger on 1 sample instead of sustained_samples)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1528.2,
+      "failed_tests": [
+        "test_functional_alert_semantics_and_dedup",
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-11",
+      "file": "alerts.py",
+      "description": "Disable immediate critical spike rule (1.25x -> 9.99x)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1546.9,
+      "failed_tests": [
+        "test_functional_alert_semantics_and_dedup"
+      ]
+    },
+    {
+      "id": "MUT-12",
+      "file": "alerts.py",
+      "description": "Break 2-sample hysteresis recovery (resolve immediately on 1 sample)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1424.7,
+      "failed_tests": [
+        "test_functional_alert_semantics_and_dedup"
+      ]
+    },
+    {
+      "id": "MUT-13",
+      "file": "ingest.py",
+      "description": "Disable disk spillover backpressure under burst exceeding max_memory_events",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1131.9,
+      "failed_tests": [
+        "test_m3_bounded_memory_backpressure_and_spillover"
+      ]
+    },
+    {
+      "id": "MUT-14",
+      "file": "ingest.py",
+      "description": "Skip DB existing-key deduplication check before feeding alert/rollup engines",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1443.0,
+      "failed_tests": [
+        "test_functional_alert_semantics_and_dedup",
+        "test_m2_incremental_rollup_oracle_and_speed",
+        "test_m3_bounded_memory_backpressure_and_spillover",
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    },
+    {
+      "id": "MUT-15",
+      "file": "ingest.py",
+      "description": "Disable crash recovery segment replay in recover_from_crash()",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1540.3,
+      "failed_tests": [
+        "test_m4_compaction_and_crash_safe_recovery"
+      ]
+    }
+  ]
+}
