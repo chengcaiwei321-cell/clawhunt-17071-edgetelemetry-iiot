@@ -43,8 +43,8 @@ docker build -f environment/Dockerfile -t edgetelemetry-17071 environment/
 # 空提交基线（容器内 /app/app 未经 solve.sh 修改 -> reward=0）:
 docker run --rm -v ./tests:/tests:ro edgetelemetry-17071 bash /tests/test.sh
 
-# 参考解验证（先在容器内执行 /solution/solve.sh 将 solution/reference_app/*.py 覆盖至 /app/app，再执行 /tests/test.sh -> reward=1）:
-docker run --rm -v ./solution:/solution:ro -v ./tests:/tests:ro edgetelemetry-17071 /bin/sh -e -c "/solution/solve.sh && /tests/test.sh"
+# 参考解验证（先通过 solution/solve.sh 将 solution/reference_app/*.py 覆盖至容器内 /app/app，再运行 /tests/test.sh -> reward=1）:
+# 在 Harbor 运行器中按 task.toml 依次执行 solution/solve.sh 与 tests/test.sh 即可。
 ```
 
 ### 路径 C：审计、变异测试、反作弊与结构校验
