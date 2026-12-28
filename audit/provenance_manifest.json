@@ -5,7 +5,7 @@
   "task_type": "performance-and-capacity-engineering",
   "difficulty": "hard",
   "static_files_count": 39,
-  "static_bundle_sha256": "410c5598adc1a5ac48ddc0719ef2a81f301f8dbbb4b3a8d142f56079b8a10c20",
+  "static_bundle_sha256": "c20ce7621bc0082ea10d6f452a87fc0ed9e81111062b7ff786870784bcfc30cc",
   "live_snapshots_count": 7,
   "reproducibility_policy": {
     "static_source_files": "strict_byte_sha256_verified",
@@ -13,8 +13,8 @@
   },
   "static_source_files": {
     "README.md": {
-      "bytes": 6044,
-      "sha256": "283c71c0504379a7b53418296118c2893a6e1a6af39cc3e2eb2ff8b4990bd8b2"
+      "bytes": 6398,
+      "sha256": "475787cedfb78ee936da77b24feb94df31a24197df4b728a987bb93205a5a04a"
     },
     "VERIFICATION_REPORT.md": {
       "bytes": 5786,

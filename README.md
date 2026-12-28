@@ -18,20 +18,21 @@
 
 ### 路径 A：本机 Python / Harbor 脚本验证（不修改 `environment/app/`）
 
+> **包路径说明**：`environment/app/` 与 `solution/reference_app/` 均包含完整的 8 个 Python 模块（`__init__.py`、`models.py`、`replay_gen.py`、`storage.py`、`rollup.py`、`alerts.py`、`ingest.py`、`cli.py`）。因此设置 `PYTHONPATH=environment` 时，`from app.ingest import TelemetryPipeline` 直接解析至 `environment/app/__init__.py`；将 `solution/reference_app/*.py` 复制到 `ref_ws/app/` 后，设置 `PYTHONPATH=ref_ws` 即直接解析至 `ref_ws/app/__init__.py`。
+
 ```bash
-# 1. 空提交基线验证 — 加载未修改的 `environment/app/` -> FAIL (exit != 0, reward=0)
+# 0. 安装锁定测试依赖（Python 3.12 内置 sqlite3）
+pip install -r environment/requirements.txt
+
+# 1. 空提交基线验证 — 加载未修改的 `environment/app/`（含 `__init__.py`）-> FAIL (exit != 0, reward=0)
 #    (仅基础告警功能回归通过，M1/M2/M3/M4 与 SLA 均失败)
 PYTHONPATH=environment python -m pytest tests/test_outputs.py -v
-# 或通过 Harbor 判分入口脚本（写入 reward=0）:
-APP_PARENT=environment REWARD_FILE=./empty_reward.txt bash tests/test.sh
 
-# 2. 参考解全量判分验证 — 通过 `solution/solve.sh` 将 `solution/reference_app/*.py`
-#    安装到独立目录 `./tmp_ref/app`，再对 `./tmp_ref` 运行判分 -> 6/6 PASS (exit=0, reward=1)
-TARGET_APP_DIR=./tmp_ref/app bash solution/solve.sh
-APP_PARENT=./tmp_ref REWARD_FILE=./ref_reward.txt bash tests/test.sh
-
-# 无 bash 环境（如 Windows PowerShell）等效命令：先将 solution/reference_app 复制到 ./tmp_ref/app，再运行：
-PYTHONPATH=./tmp_ref python -m pytest tests/test_outputs.py -v
+# 2. 参考解全量判分与 4 个里程碑检查点验证 — 幂等复制 `solution/reference_app/*.py`
+#    （含 `__init__.py`）至独立目录 `ref_ws/app/`，不修改 `environment/app/` -> 12/12 PASS (reward=1)
+mkdir -p ref_ws/app
+cp -f solution/reference_app/*.py ref_ws/app/
+PYTHONPATH=ref_ws python -m pytest tests/test_outputs.py milestones/checkpoints/ -v
 ```
 
 ### 路径 B：Docker 容器（Harbor 标准路径 `/app/app`）验证
