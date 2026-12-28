@@ -191,6 +191,12 @@ def main() -> int:
     kill_rate = round((killed / total) * 100.0, 2) if total else 0.0
     report = {
         "task_id": 17071,
+        "reproducibility": {
+            "run_type": "live_mutation_test_snapshot",
+            "byte_reproducible": False,
+            "verdict_reproducible": True,
+            "note": "elapsed_ms varies by host hardware; mutant kill/survive verdicts and failed_tests are deterministic on clean runs.",
+        },
         "total_mutants": total,
         "killed": killed,
         "survived": total - killed,
@@ -199,7 +205,7 @@ def main() -> int:
         "passed": kill_rate >= 90.0,
         "mutants": results,
     }
-    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"total": total, "killed": killed, "kill_rate_pct": kill_rate, "passed": report["passed"]}, indent=2))
     return 0 if report["passed"] else 1
 

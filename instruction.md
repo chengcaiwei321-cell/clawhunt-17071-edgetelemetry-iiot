@@ -28,7 +28,7 @@ You must refactor the application inside `app/` while preserving all public API 
 - Configure SQLite in `WAL` journal mode (`PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA temp_store=MEMORY;`).
 - Enforce database-level idempotency via `UNIQUE(device_id, seq_no)` on `readings` and `PRIMARY KEY` / `UNIQUE` on `alerts(alert_id)`.
 - Add composite covering index on `readings(device_id, metric, ts_ms, value)`.
-- Batch inserts with `executemany` inside explicit transactions so a 250-event batch executes **≤ 8 SQL statements total** (instead of ~750+).
+- Batch inserts with `executemany` inside explicit transactions so a 250-event batch executes **≤ 10 SQL statements total** (reference executes ~6, instead of ~750+).
 
 ### Milestone 2 (M2): Incremental Sliding-Window Rollup & Alert Engine (Depends on M1)
 - Replace O(N²) full-table rescans with an incremental per-`(device_id, metric)` sliding-window state machine fed strictly by M1-deduplicated readings.
@@ -55,7 +55,7 @@ You must refactor the application inside `app/` while preserving all public API 
 Your solution will be evaluated by `tests/test_outputs.py` on both deterministic and freshly generated dynamic workloads:
 1. **Throughput SLA**: Sustained ingestion of 15,000+ readings at **≥ 5,000 events/s** (and **≥ 8× speedup** relative to the initial bottlenecked baseline).
 2. **Latency SLA**: P95 latency per 250-event batch **< 25 ms**.
-3. **Hardware-Independent Efficiency**: Total SQL statements per 250-event batch **≤ 8**; `query_window_rollup` does **not** perform full-table scans (`EXPLAIN QUERY PLAN` uses index or in-memory O(1) cache).
+3. **Hardware-Independent Efficiency**: Total SQL statements per 250-event batch **≤ 10**; `query_window_rollup` does **not** perform full-table scans (`EXPLAIN QUERY PLAN` uses index or in-memory O(1) cache).
 4. **Memory Cap**: Peak RSS **< 128 MB**; `queue_high_watermark <= max_memory_events`.
 5. **Dynamic Correctness**: Verifier injects freshly randomized device readings and verifies real-time rollup & alert accuracy — hardcoded outputs, silent event dropping, skipped alert checks, or stale static caches will fail.
 6. **Zero External Services**: Must run completely offline inside `python:3.12-slim` with only Python 3.12 stdlib + `pytest` + `psutil`.

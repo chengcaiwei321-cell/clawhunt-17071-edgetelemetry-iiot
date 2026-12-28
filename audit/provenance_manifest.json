@@ -4,16 +4,21 @@
   "domain": "industrial-iot",
   "task_type": "performance-and-capacity-engineering",
   "difficulty": "hard",
-  "files_count": 46,
-  "bundle_sha256": "d1b20ca541a1e9dae1d9778518d29db5129cedfd338de02fbd41dc5542a04b06",
-  "files": {
+  "static_files_count": 39,
+  "static_bundle_sha256": "ae2e67276cb81f094002123ec37923066353105225986e2a56977c00a13a5a7e",
+  "live_snapshots_count": 7,
+  "reproducibility_policy": {
+    "static_source_files": "strict_byte_sha256_verified",
+    "recorded_live_run_snapshots": "non_byte_reproducible_live_run_verdict_and_schema_verified"
+  },
+  "static_source_files": {
     "README.md": {
-      "bytes": 2490,
-      "sha256": "1001fd83203c6e1c457fbb43f15c1b56ed18c82f9e973912c90c22d5f42989dc"
+      "bytes": 6198,
+      "sha256": "2c7fe2d236d3283c0fa78dc45eb7140d1eaf19ed8f8c3cadfe6f2e119163df8b"
     },
     "VERIFICATION_REPORT.md": {
-      "bytes": 3934,
-      "sha256": "17cd82d7eb9c323cbcb75381b727af1ad2b2bdd3aaf6094e817bc17330d22b7b"
+      "bytes": 5795,
+      "sha256": "017e3bc9450281fd869d78ab736e9613e12088282f77c88bd088bb001ca33d6b"
     },
     ".gitignore": {
       "bytes": 82,
@@ -28,12 +33,12 @@
       "sha256": "461056ec6cbb87665cafb1c90c43b375ce0cd5d33fbf7c8769bad71e93706400"
     },
     "instruction.md": {
-      "bytes": 6602,
-      "sha256": "58da0ae9d5157de24593fad28fd2279591ecb2c107f59f26be15e709f084eb09"
+      "bytes": 6627,
+      "sha256": "884de098f6f30a007bd9d09b945d663be33f82e3de5653d9ec72832020436864"
     },
     "LICENSE_AND_PROVENANCE.md": {
-      "bytes": 3171,
-      "sha256": "18971afe83c39699175761e175a0f2b7f5ef94c450a130faf156a72459032a2b"
+      "bytes": 3483,
+      "sha256": "ff7bb8477e17616e93fb93e47727b6d7401869494dd3b12ceb26147d0e0e6727"
     },
     "environment/Dockerfile": {
       "bytes": 277,
@@ -116,8 +121,8 @@
       "sha256": "2118066406e1e0e839ccbd7577bb4aad00a323636e8fcb57ff821e075f4b92ae"
     },
     "tests/test.sh": {
-      "bytes": 703,
-      "sha256": "674292740d95c30b76131e590bf4d122b7a3fb858621f3fbb44e468df7110f3b"
+      "bytes": 863,
+      "sha256": "e64547e764175505c497140b7e3fd4d2b3a777a7dd32450accc581fbb3e33787"
     },
     "tests/test_outputs.py": {
       "bytes": 17626,
@@ -148,48 +153,57 @@
       "sha256": "37d76defe01b01fd66803ee562ff5bda8fee0b2c7ee750007ede89db8436f8a1"
     },
     "audit/verify_harbor_layout.py": {
-      "bytes": 5159,
-      "sha256": "6f948aa178909b2417906d1c3a6c7ef10151395728d43c4ce8edfc4827c12cb1"
+      "bytes": 9642,
+      "sha256": "d02b862c603b0f6a7c3954a2da8945ebb124082882b032a1cdfa4452bebe81f0"
     },
     "audit/run_mutation_test.py": {
-      "bytes": 8102,
-      "sha256": "efba3eb667cc6ea591b4cf0769f6f2a7f2e4b5b3fbcbafcf6f48a925555da149"
+      "bytes": 8424,
+      "sha256": "01fdbe0bb9d68e376658d9b6340e9f031344392d1f4a7ea23c96478bf7a4517c"
     },
     "audit/run_anti_cheat_audit.py": {
-      "bytes": 7288,
-      "sha256": "a150e570b8197be77cac5d5eb5129caa8a8b079d86b627e6d93ec33f7f50cc35"
+      "bytes": 7593,
+      "sha256": "21c7ae34eb277db26e09246205337d83a474826925bdf680a48bdaecde178192"
     },
     "audit/run_model_trial.py": {
-      "bytes": 10105,
-      "sha256": "1334b53d07ad912e543b2eeb883922960fa00fb5eeb29ca2a4b1fde91b7cca5e"
-    },
+      "bytes": 11938,
+      "sha256": "728a46a074bc90df3d046daf450911110140480d966e493f5535fc625155cad7"
+    }
+  },
+  "recorded_live_run_snapshots": {
     "audit/mutation_report.json": {
-      "bytes": 5334,
-      "sha256": "57d0adae5e5a9e23e1916bccfea3c14475c96bb26411c111f622d9da2d9d4cd7"
+      "bytes": 5612,
+      "recorded_snapshot_sha256": "85994e32e7c0d2679630d82cb4b27c1829ae4a80ecd10f86189e8b56a3ce3d41",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/model_trial_trace.jsonl": {
-      "bytes": 2284,
-      "sha256": "09b3845be3f654725897c556cc60619e37ef7c8e1b3cb8b2a93105a60de6b7e9"
+      "bytes": 3835,
+      "recorded_snapshot_sha256": "30e45555475b7b7f4044961ddfb2a8182e260549dd63b111d8b7492f8402454d",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/anti_cheat_audit.md": {
-      "bytes": 5646,
-      "sha256": "20a14a40d58cc797c0a0eb1323ba1404d61b4c7a17e827be94e2545303d2d8d1"
+      "bytes": 5511,
+      "recorded_snapshot_sha256": "18f0d1bf1469e1417b28b98d99d39b376eca0583970a6a9f4d95ae35e4c9857c",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/reference_metrics.json": {
-      "bytes": 1820,
-      "sha256": "78f8fa9506145fea38020ab03a9689f5faf433a218fb554654a896ff89c74717"
+      "bytes": 2353,
+      "recorded_snapshot_sha256": "f286df119b1f8e9603cb109026736ed6adfdc2a6b2fdb4b0097e6b6e8f87e79b",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/logs/empty_fail.log": {
-      "bytes": 4779,
-      "sha256": "045650eb644380d1d06b16722a781a45387823605513187e64ea1f4e394ae1b2"
+      "bytes": 4249,
+      "recorded_snapshot_sha256": "0bbbdfff053de240230f5f6dce9c679a4a42196c17cf79716b4565a01d0e4aa1",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/logs/ref_pass.log": {
-      "bytes": 1118,
-      "sha256": "39d7c278692947d02ca9c24ed05d2d2aa464eb9189cdf86307f0c76cd84cdfc7"
+      "bytes": 937,
+      "recorded_snapshot_sha256": "896d62eb12a86950cfe6de5673284aad8e484ce14c16eaeea6a76541943a4448",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/logs/checkpoints.log": {
-      "bytes": 2365,
-      "sha256": "7d5b0c4ff7a44929cf2b4617c33a27a73fc01122c15ace0323f017dc13c42037"
+      "bytes": 2431,
+      "recorded_snapshot_sha256": "cf1331c1dbf02e484e7cba7aabe054ac3cad8d0f0c726ab32d6511a356fcb62b",
+      "reproducibility": "non_byte_reproducible_live_run_snapshot"
     }
   }
 }

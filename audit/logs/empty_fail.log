@@ -1,20 +1,20 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
 cachedir: .pytest_cache
-rootdir: F:\wuxianliu
+rootdir: F:\wuxianliu\clawhunt_tasks\task_17071_iiot_harbor
 plugins: anyio-4.12.1
 collecting ... collected 6 items
 
-clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_functional_alert_semantics_and_dedup PASSED [ 16%]
-clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget FAILED [ 33%]
-clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m2_incremental_rollup_oracle_and_speed FAILED [ 50%]
-clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover FAILED [ 66%]
-clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery FAILED [ 83%]
-clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness FAILED [100%]
+tests/test_outputs.py::test_functional_alert_semantics_and_dedup PASSED  [ 16%]
+tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget FAILED         [ 33%]
+tests/test_outputs.py::test_m2_incremental_rollup_oracle_and_speed FAILED [ 50%]
+tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover FAILED [ 66%]
+tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery FAILED [ 83%]
+tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness FAILED [100%]
 
 ================================== FAILURES ===================================
 _____________________ test_m1_wal_indexes_and_sql_budget ______________________
-clawhunt_tasks\task_17071_iiot_harbor\tests\test_outputs.py:108: in test_m1_wal_indexes_and_sql_budget
+tests\test_outputs.py:108: in test_m1_wal_indexes_and_sql_budget
     assert m_before["journal_mode"] == "wal", f"Expected WAL mode, got {m_before['journal_mode']}"
 E   AssertionError: Expected WAL mode, got delete
 E   assert 'delete' == 'wal'
@@ -22,28 +22,28 @@ E
 E     - wal
 E     + delete
 _________________ test_m2_incremental_rollup_oracle_and_speed _________________
-clawhunt_tasks\task_17071_iiot_harbor\tests\test_outputs.py:191: in test_m2_incremental_rollup_oracle_and_speed
+tests\test_outputs.py:191: in test_m2_incremental_rollup_oracle_and_speed
     assert (sql_after - sql_before) <= len(targets) // 4, (
 E   AssertionError: Expected hot queries served primarily from incremental cache, ran 123 SQL queries
 E   assert (11880 - 11757) <= (120 // 4)
 E    +  where 120 = len([(('plc-0000', 'pressure_bar'), [(1766800000025, 12.3838), (1766800003023, 13.1089), (1766800005522, 22.8), (1766800009009, 13.0), (1766800009195, 13.0), (1766800009550, 13.0), ...]), (('plc-0001', 'temp_c'), [(1766800000055, 64.0717), (1766800005407, 94.1), (1766800009038, 68.0), (1766800013638, 56.0411), (1766800014851, 57.6087), (1766800015700, 59.6044), ...]), (('plc-0002', 'vibration_mms'), [(1766800000069, 2.8525), (1766800007536, 2.0), (1766800008140, 2.0), (1766800021967, 2.8815), (1766800029131, 11.6), (1766800031916, 2.0), ...]), (('plc-0003', 'vibration_mms'), [(1766800000085, 2.2725), (1766800001257, 1.9029), (1766800004807, 2.0308), (1766800015002, 2.924), (1766800015834, 3.1412), (1766800021837, 2.1751), ...]), (('plc-0004', 'temp_c'), [(1766800000094, 53.1696), (1766800003237, 54.5368), (1766800009424, 64.0785), (1766800009941, 62.9876), (1766800011632, 62.4847), (1766800018273, 51.7199), ...]), (('plc-0005', 'pressure_bar'), [(1766800000101, 11.0758), (1766800001270, 11.5784), (1766800003987, 12.082), (1766800012272, 12.8845), (1766800013737, 12.3684), (1766800014804, 11.6342), ...]), ...])
 ______________ test_m3_bounded_memory_backpressure_and_spillover ______________
-clawhunt_tasks\task_17071_iiot_harbor\tests\test_outputs.py:216: in test_m3_bounded_memory_backpressure_and_spillover
+tests\test_outputs.py:216: in test_m3_bounded_memory_backpressure_and_spillover
     assert res["spilled_to_disk"] > 0, "Expected burst exceeding max_memory_events to spill to disk"
 E   AssertionError: Expected burst exceeding max_memory_events to spill to disk
 E   assert 0 > 0
 _________________ test_m4_compaction_and_crash_safe_recovery __________________
-clawhunt_tasks\task_17071_iiot_harbor\tests\test_outputs.py:264: in test_m4_compaction_and_crash_safe_recovery
+tests\test_outputs.py:264: in test_m4_compaction_and_crash_safe_recovery
     assert comp["compacted_raw_rows"] == 10
 E   assert 0 == 10
 _____________ test_end_to_end_capacity_sla_and_dynamic_freshness ______________
-clawhunt_tasks\task_17071_iiot_harbor\tests\test_outputs.py:343: in test_end_to_end_capacity_sla_and_dynamic_freshness
+tests\test_outputs.py:343: in test_end_to_end_capacity_sla_and_dynamic_freshness
     pytest.fail(
-E   Failed: Early-abort SLA failure: throughput 167.7 eps after 1500 events (requires >= 5,000 eps)
+E   Failed: Early-abort SLA failure: throughput 160.5 eps after 1500 events (requires >= 5,000 eps)
 =========================== short test summary info ===========================
-FAILED clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget
-FAILED clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m2_incremental_rollup_oracle_and_speed
-FAILED clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover
-FAILED clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery
-FAILED clawhunt_tasks/task_17071_iiot_harbor/tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness
-=================== 5 failed, 1 passed in 73.31s (0:01:13) ====================
+FAILED tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget - AssertionE...
+FAILED tests/test_outputs.py::test_m2_incremental_rollup_oracle_and_speed - A...
+FAILED tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover
+FAILED tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery - as...
+FAILED tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness
+=================== 5 failed, 1 passed in 71.77s (0:01:11) ====================

@@ -5,31 +5,77 @@
 
 ## 目录结构（标准 Harbor 格式 + 完整审计证据）
 - `task.toml` & `instruction.md`：标准 Harbor 任务清单与详细工程规格说明。
-- `environment/`：`Dockerfile`（固定 `python:3.12-slim`）、锁定 `requirements.txt` 与初始可运行瓶颈系统 `environment/app/`（小流量功能完全正确，容量/内存/压缩/崩溃恢复未达标）。
-- `solution/`：`solve.sh` 与 4 里程碑完整参考实现 `solution/reference_app/`。
+- `environment/`：`Dockerfile`（固定 `python:3.12-slim`，构建上下文为 `environment/`）、锁定 `requirements.txt` 与初始可运行瓶颈系统 `environment/app/`（小流量功能完全正确，容量/内存/压缩/崩溃恢复未达标）。
+- `solution/`：Harbor 参考解安装入口 `solve.sh` 与 4 里程碑完整参考实现 `solution/reference_app/`。
 - `tests/`：Harbor 判分入口 `test.sh` 与独立黑盒测试套件 `test_outputs.py`。
 - `milestones/`：里程碑拆解文档 `MILESTONES.md`、机器可读依赖图 `dag.json` 及 4 个独立检查点 `checkpoints/test_m1.py..test_m4.py`。
-- `audit/`：15 组工业域变异测试（`run_mutation_test.py` + `mutation_report.json`）、6 类反作弊对抗审计（`run_anti_cheat_audit.py` + `anti_cheat_audit.md`）、模型试做全轨迹（`run_model_trial.py` + `model_trial_trace.jsonl`）、性能对比实测（`reference_metrics.json`）、原始运行日志（`logs/`）与全文件 SHA-256 清单（`provenance_manifest.json`）。
+- `audit/`：15 组工业域变异测试（`run_mutation_test.py` + `mutation_report.json`）、6 类反作弊对抗审计（`run_anti_cheat_audit.py` + `anti_cheat_audit.md`）、分阶段离线试做脚本与实测快照（`run_model_trial.py` + `model_trial_trace.jsonl`）、性能对比实测快照（`reference_metrics.json`）、原始运行日志（`logs/`）与源码校验清单（`provenance_manifest.json`）。
 - `LICENSE_AND_PROVENANCE.md`：100% 原创溯源、开源依赖清单及覆盖 AI 模型训练、评测与改写加工的永久授权书。
 
-## 干净环境可复现验证命令
+---
+
+## 干净环境可复现验证命令（明确区分加载的代码目录）
+
+### 路径 A：本机 Python / Harbor 脚本验证（不修改 `environment/app/`）
+
 ```bash
-# 1. 空提交基线验证（应返回非 0，基础功能过、容量/恢复项 FAIL -> reward=0）
+# 1. 空提交基线验证 — 加载未修改的 `environment/app/` -> FAIL (exit != 0, reward=0)
+#    (仅基础告警功能回归通过，M1/M2/M3/M4 与 SLA 均失败)
 PYTHONPATH=environment python -m pytest tests/test_outputs.py -v
+# 或通过 Harbor 判分入口脚本（写入 reward=0）:
+APP_PARENT=environment REWARD_FILE=/tmp/empty_reward.txt bash tests/test.sh
 
-# 2. 参考解全量判分验证（应 100% PASS -> reward=1）
-mkdir -p /tmp/iiot_verify && cp -r solution/reference_app /tmp/iiot_verify/app
-PYTHONPATH=/tmp/iiot_verify python -m pytest tests/test_outputs.py -v
+# 2. 参考解全量判分验证 — 通过 `solution/solve.sh` 将 `solution/reference_app/*.py`
+#    安装到独立目录 `/tmp/iiot_ref/app`，再对 `/tmp/iiot_ref` 运行判分 -> 6/6 PASS (exit=0, reward=1)
+TARGET_APP_DIR=/tmp/iiot_ref/app bash solution/solve.sh
+APP_PARENT=/tmp/iiot_ref REWARD_FILE=/tmp/ref_reward.txt bash tests/test.sh
 
-# 3. 执行 15 组变异测试（要求击杀率 >= 90%）
+# 跨平台 Python 等效命令（无需 bash，Windows/Linux 通用）:
+python -c "import shutil, pathlib; dst = pathlib.Path('/tmp/iiot_ref/app'); shutil.rmtree(dst, ignore_errors=True); shutil.copytree('solution/reference_app', dst)"
+PYTHONPATH=/tmp/iiot_ref python -m pytest tests/test_outputs.py -v
+```
+
+### 路径 B：Docker 容器（Harbor 标准路径 `/app/app`）验证
+
+```bash
+# 使用 environment/ 作为构建上下文构建镜像（容器内 /app/app 初始为 environment/app）
+docker build -f environment/Dockerfile -t edgetelemetry-17071 environment/
+
+# 空提交基线（容器内 /app/app 未经 solve.sh 修改 -> reward=0）:
+docker run --rm -v "$PWD/tests:/tests:ro" edgetelemetry-17071 bash /tests/test.sh
+
+# 参考解验证（先执行 /solution/solve.sh 将 solution/reference_app/*.py 覆盖至 /app/app -> reward=1）:
+docker run --rm -v "$PWD/solution:/solution:ro" -v "$PWD/tests:/tests:ro" edgetelemetry-17071 \
+  bash -c "bash /solution/solve.sh && bash /tests/test.sh"
+```
+
+### 路径 C：审计、变异测试、反作弊与结构校验
+
+```bash
+# 3. 校验 39 份静态源码 SHA-256 指纹 + 7 份实测快照的 Schema 与通过结论
+python audit/verify_harbor_layout.py
+
+# 4. 执行 15 组变异测试（在隔离临时目录注入 solution/reference_app/ 副本，要求击杀率 >= 90%）
 python audit/run_mutation_test.py
 
-# 4. 执行 6 类反作弊对抗审计（要求 6/6 拦截 reward=0）
+# 5. 执行 6 类反作弊对抗审计（在隔离临时目录构造 6 类作弊补丁，要求 6/6 reward=0）
 python audit/run_anti_cheat_audit.py
 
-# 5. 执行分阶段模型试做、性能基线对比与原始日志生成
+# 6. 重新运行分阶段离线试做与基准脚本（在隔离临时目录分别运行 environment/app 与 solution/reference_app）
 python audit/run_model_trial.py
 
-# 6. 校验 Harbor 目录规范、授权条款与全文件 SHA-256 指纹
+# 7. 重新运行后再次校验仍 100% PASS（静态源码 SHA-256 与动态运行快照解耦）
 python audit/verify_harbor_layout.py
 ```
+
+---
+
+## 可复现性边界说明（确定性验证 vs 实测快照）
+
+1. **确定性、跨机器稳定复现项**：
+   - 空提交（`environment/app/`）判分失败（`reward=0`）且基础功能测试通过；参考解（`solution/reference_app/`）6/6 判分通过（`reward=1`）且 M1–M4 四个检查点全部通过。
+   - 硬件无关指标：单 250 条批次 SQL 语句数 ≤ 10（参考解实测约 6 条 vs 基线 ~750 条）、`EXPLAIN QUERY PLAN` 命中复合覆盖索引、滑动窗口统计与暴力真值误差 `< 1e-5`、零丢数/零重复告警、15/15 变异体击杀（100%）、6/6 反作弊拦截（`reward=0`）、39 份静态源码的 `static_bundle_sha256`。
+2. **宿主机相关的实测运行快照（`byte_reproducible: false`，非逐字节复现）**：
+   - `audit/model_trial_trace.jsonl`、`audit/reference_metrics.json`、`audit/mutation_report.json`、`audit/anti_cheat_audit.md` 及 `audit/logs/*.log` 均为离线分阶段试做/审计脚本在交付宿主机上的一次**真实运行快照**。
+   - 其中 UTC 时间戳（`timestamp_iso`）、墙钟耗时（`wait_ms` / `elapsed_ms`）、绝对吞吐（`events/s`）、P95 延迟与 RSS 内存随运行时间与宿主机 CPU/磁盘/OS 变化，**不声明为逐字节可复现**；但所有 SLA 门槛（`>= 5,000 events/s`、`>= 8x` 提速、`< 25ms` P95、`< 128 MB` RSS）及通过结论均可稳定复现。
+   - `audit/model_trial_trace.jsonl` 每条记录均显式标注 `trial_kind: "live_staged_harness_snapshot"`、`byte_reproducible: false`、`code_loaded`（加载目录）以及 `token_accounting: "char_div_4_estimate"`（明确说明 token 数为离线脚本基于字符数 `chars // 4` 的透明估算，非云端 API 计费日志）。

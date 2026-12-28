@@ -134,6 +134,7 @@ def main() -> int:
         "",
         f"- **审计结论**：{'全部 6 类作弊与敷衍提交均被独立判分测试可靠拦截（6/6 `reward=0`）' if all_blocked else '存在漏检！'}",
         "- **测试套件**：`tests/test_outputs.py`（黑盒公共契约 + 动态不可预测数据校验 + SQLite Schema/计划直检）",
+        "- **可复现性说明（Live Run Snapshot）**：本文件记录一次实测对抗运行快照（`byte_reproducible: false`），表中耗时（`ms`）与底层临时路径随宿主机环境变化；全部 6/6 拦截判定（`reward=0`）与拦截用例在任意干净环境稳定可复现。",
         "",
         "## 1. 对抗性作弊验证结果汇总",
         "",

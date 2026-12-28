@@ -45,4 +45,4 @@
 
 1. 本仓库不含任何真实工业工厂生产数据、真实设备序列号、有效 API 密钥/凭证、个人隐私信息（PII）或未经授权的第三方代码/素材。
 2. 所有传感器读数均由 `app/replay_gen.py` 使用固定随机种子（`seed=202608058`）确定性合成生成。
-3. 全部交付文件的 SHA-256 指纹已固化于 `audit/provenance_manifest.json`。
+3. 全部 39 份静态交付源码的确定性 SHA-256 指纹已固化于 `audit/provenance_manifest.json`（`static_bundle_sha256`）；7 份实测运行快照（日志、试做轨迹 JSONL、性能/变异/反作弊报告）在同一清单的 `recorded_live_run_snapshots` 节点下登记并明确标注为非逐字节复现的宿主机运行快照（`non_byte_reproducible_live_run_snapshot`）。

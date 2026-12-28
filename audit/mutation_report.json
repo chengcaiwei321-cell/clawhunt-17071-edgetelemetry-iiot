@@ -1,5 +1,11 @@
 {
   "task_id": 17071,
+  "reproducibility": {
+    "run_type": "live_mutation_test_snapshot",
+    "byte_reproducible": false,
+    "verdict_reproducible": true,
+    "note": "elapsed_ms varies by host hardware; mutant kill/survive verdicts and failed_tests are deterministic on clean runs."
+  },
   "total_mutants": 15,
   "killed": 15,
   "survived": 0,
@@ -13,7 +19,7 @@
       "description": "Revert SQLite journal_mode from WAL back to DELETE",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 2354.3,
+      "elapsed_ms": 2472.7,
       "failed_tests": [
         "test_m1_wal_indexes_and_sql_budget"
       ]
@@ -24,7 +30,7 @@
       "description": "Drop DB-level UNIQUE(device_id, seq_no) constraint",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1598.9,
+      "elapsed_ms": 1629.9,
       "failed_tests": [
         "test_m1_wal_indexes_and_sql_budget"
       ]
@@ -35,7 +41,7 @@
       "description": "Remove covering composite index idx_readings_dev_metric_ts_val",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1319.0,
+      "elapsed_ms": 1354.9,
       "failed_tests": [
         "test_m1_wal_indexes_and_sql_budget"
       ]
@@ -46,7 +52,7 @@
       "description": "Replace batched executemany with per-row INSERT execute loop",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1496.6,
+      "elapsed_ms": 1455.9,
       "failed_tests": [
         "test_m1_wal_indexes_and_sql_budget"
       ]
@@ -57,7 +63,7 @@
       "description": "Skip deleting compacted raw rows in compact()",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1517.4,
+      "elapsed_ms": 1435.2,
       "failed_tests": [
         "test_m4_compaction_and_crash_safe_recovery"
       ]
@@ -68,7 +74,7 @@
       "description": "Break cold_rollups historical lookup (always return None)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1456.2,
+      "elapsed_ms": 1438.8,
       "failed_tests": [
         "test_m4_compaction_and_crash_safe_recovery"
       ]
@@ -79,7 +85,7 @@
       "description": "Off-by-one boundary error on window inclusion (strict > instead of >=)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1431.7,
+      "elapsed_ms": 1409.4,
       "failed_tests": [
         "test_end_to_end_capacity_sla_and_dynamic_freshness",
         "test_functional_alert_semantics_and_dedup",
@@ -92,7 +98,7 @@
       "description": "Corrupt P95 percentile calculation (use median 0.50 instead of 0.95)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1442.8,
+      "elapsed_ms": 1377.2,
       "failed_tests": [
         "test_functional_alert_semantics_and_dedup",
         "test_m2_incremental_rollup_oracle_and_speed"
@@ -104,7 +110,7 @@
       "description": "Disable incremental hot cache fast-path (force DB fallback every query)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1543.0,
+      "elapsed_ms": 1401.1,
       "failed_tests": [
         "test_m2_incremental_rollup_oracle_and_speed"
       ]
@@ -115,7 +121,7 @@
       "description": "Break sustained warning breach count (trigger on 1 sample instead of sustained_samples)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1528.2,
+      "elapsed_ms": 1435.2,
       "failed_tests": [
         "test_functional_alert_semantics_and_dedup",
         "test_m4_compaction_and_crash_safe_recovery"
@@ -127,7 +133,7 @@
       "description": "Disable immediate critical spike rule (1.25x -> 9.99x)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1546.9,
+      "elapsed_ms": 1458.1,
       "failed_tests": [
         "test_functional_alert_semantics_and_dedup"
       ]
@@ -138,7 +144,7 @@
       "description": "Break 2-sample hysteresis recovery (resolve immediately on 1 sample)",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1424.7,
+      "elapsed_ms": 1462.8,
       "failed_tests": [
         "test_functional_alert_semantics_and_dedup"
       ]
@@ -149,7 +155,7 @@
       "description": "Disable disk spillover backpressure under burst exceeding max_memory_events",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1131.9,
+      "elapsed_ms": 1156.7,
       "failed_tests": [
         "test_m3_bounded_memory_backpressure_and_spillover"
       ]
@@ -160,7 +166,7 @@
       "description": "Skip DB existing-key deduplication check before feeding alert/rollup engines",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1443.0,
+      "elapsed_ms": 1422.0,
       "failed_tests": [
         "test_functional_alert_semantics_and_dedup",
         "test_m2_incremental_rollup_oracle_and_speed",
@@ -174,7 +180,7 @@
       "description": "Disable crash recovery segment replay in recover_from_crash()",
       "killed": true,
       "exit_code": 1,
-      "elapsed_ms": 1540.3,
+      "elapsed_ms": 1472.8,
       "failed_tests": [
         "test_m4_compaction_and_crash_safe_recovery"
       ]
