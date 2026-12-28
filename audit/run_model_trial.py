@@ -8,7 +8,7 @@ Reproducibility & Honesty Notice:
     and process RSS are LIVE host execution measurements (NOT byte-reproducible across machines
     or re-runs).
   - `input_tokens` and `output_tokens` are explicitly labeled character-based footprint estimates
-    (`char_div_4_estimate`) for this offline staged harness, not cloud API billing telemetry.
+    (`estimate_method: "chars_div_4"`) for this offline staged harness, not cloud API billing telemetry.
 
 Executes on fresh isolated temporary workspaces (never mutating environment/app/ or solution/):
   1. Empty baseline (`environment/app/`) -> writes audit/logs/empty_fail.log (proves reward=0)
@@ -116,7 +116,7 @@ def main() -> int:
             "timestamp_iso": utc_now(),
             "trial_kind": "live_staged_harness_snapshot",
             "byte_reproducible": False,
-            "token_accounting": "char_div_4_estimate",
+            "estimate_method": "chars_div_4",
             "model": "antigravity-offline-staged-trial-harness",
             "host_env": host_info,
             "code_loaded": code_loaded,

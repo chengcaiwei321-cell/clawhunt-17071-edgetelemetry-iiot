@@ -39,11 +39,11 @@ E   assert 0 == 10
 _____________ test_end_to_end_capacity_sla_and_dynamic_freshness ______________
 tests\test_outputs.py:343: in test_end_to_end_capacity_sla_and_dynamic_freshness
     pytest.fail(
-E   Failed: Early-abort SLA failure: throughput 160.5 eps after 1500 events (requires >= 5,000 eps)
+E   Failed: Early-abort SLA failure: throughput 480.0 eps after 4000 events (requires >= 5,000 eps)
 =========================== short test summary info ===========================
 FAILED tests/test_outputs.py::test_m1_wal_indexes_and_sql_budget - AssertionE...
 FAILED tests/test_outputs.py::test_m2_incremental_rollup_oracle_and_speed - A...
 FAILED tests/test_outputs.py::test_m3_bounded_memory_backpressure_and_spillover
 FAILED tests/test_outputs.py::test_m4_compaction_and_crash_safe_recovery - as...
 FAILED tests/test_outputs.py::test_end_to_end_capacity_sla_and_dynamic_freshness
-=================== 5 failed, 1 passed in 71.77s (0:01:11) ====================
+======================== 5 failed, 1 passed in 31.89s =========================

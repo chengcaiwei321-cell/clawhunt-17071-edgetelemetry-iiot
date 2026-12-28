@@ -5,7 +5,7 @@
   "task_type": "performance-and-capacity-engineering",
   "difficulty": "hard",
   "static_files_count": 39,
-  "static_bundle_sha256": "ae2e67276cb81f094002123ec37923066353105225986e2a56977c00a13a5a7e",
+  "static_bundle_sha256": "87ab9890efba40a2578349823cc4e01b86329adc1a4b07fc1c28fa711e0e4221",
   "live_snapshots_count": 7,
   "reproducibility_policy": {
     "static_source_files": "strict_byte_sha256_verified",
@@ -13,12 +13,12 @@
   },
   "static_source_files": {
     "README.md": {
-      "bytes": 6198,
-      "sha256": "2c7fe2d236d3283c0fa78dc45eb7140d1eaf19ed8f8c3cadfe6f2e119163df8b"
+      "bytes": 6087,
+      "sha256": "bc17b861ed5326ff29dc93257f8c998d089fb056c32aece3a4c55ac4f48553d2"
     },
     "VERIFICATION_REPORT.md": {
-      "bytes": 5795,
-      "sha256": "017e3bc9450281fd869d78ab736e9613e12088282f77c88bd088bb001ca33d6b"
+      "bytes": 5786,
+      "sha256": "9f19acc6ff50472a3e249fcf3f654827c3e33bdb0403fb9e7b3c555566e02a33"
     },
     ".gitignore": {
       "bytes": 82,
@@ -165,8 +165,8 @@
       "sha256": "21c7ae34eb277db26e09246205337d83a474826925bdf680a48bdaecde178192"
     },
     "audit/run_model_trial.py": {
-      "bytes": 11938,
-      "sha256": "728a46a074bc90df3d046daf450911110140480d966e493f5535fc625155cad7"
+      "bytes": 11940,
+      "sha256": "8ddbaf580009c2f6dd28934f6427e628d2b690c8cbee9bd59e21e7defdecc1af"
     }
   },
   "recorded_live_run_snapshots": {
@@ -176,8 +176,8 @@
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/model_trial_trace.jsonl": {
-      "bytes": 3835,
-      "recorded_snapshot_sha256": "30e45555475b7b7f4044961ddfb2a8182e260549dd63b111d8b7492f8402454d",
+      "bytes": 3781,
+      "recorded_snapshot_sha256": "b1669bd894361dd41441d5e7ebc6c45fc90d9d3f9e8864c3f8eec5c8fe4dac12",
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/anti_cheat_audit.md": {
@@ -186,23 +186,23 @@
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/reference_metrics.json": {
-      "bytes": 2353,
-      "recorded_snapshot_sha256": "f286df119b1f8e9603cb109026736ed6adfdc2a6b2fdb4b0097e6b6e8f87e79b",
+      "bytes": 2349,
+      "recorded_snapshot_sha256": "ef9fe1de463f818aca1dedb1c950247922c0612ffcbefc4ae1bbcd4bb4538cf6",
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/logs/empty_fail.log": {
       "bytes": 4249,
-      "recorded_snapshot_sha256": "0bbbdfff053de240230f5f6dce9c679a4a42196c17cf79716b4565a01d0e4aa1",
+      "recorded_snapshot_sha256": "6337f68233c1d6ca58ac10cb50fb9359e7107b4cd3a8177740b927ad0d3d0ecc",
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/logs/ref_pass.log": {
       "bytes": 937,
-      "recorded_snapshot_sha256": "896d62eb12a86950cfe6de5673284aad8e484ce14c16eaeea6a76541943a4448",
+      "recorded_snapshot_sha256": "3cc69cc76fd65a7357362b7f620d31e393cbfd5217fe159dc9ce77533ce549c0",
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     },
     "audit/logs/checkpoints.log": {
       "bytes": 2431,
-      "recorded_snapshot_sha256": "cf1331c1dbf02e484e7cba7aabe054ac3cad8d0f0c726ab32d6511a356fcb62b",
+      "recorded_snapshot_sha256": "876c59779aa66e2945b3fed75dac07e7c94f3550eb99bae579583b700bbe6559",
       "reproducibility": "non_byte_reproducible_live_run_snapshot"
     }
   }

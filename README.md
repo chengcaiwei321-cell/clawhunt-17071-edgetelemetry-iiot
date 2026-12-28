@@ -23,16 +23,15 @@
 #    (仅基础告警功能回归通过，M1/M2/M3/M4 与 SLA 均失败)
 PYTHONPATH=environment python -m pytest tests/test_outputs.py -v
 # 或通过 Harbor 判分入口脚本（写入 reward=0）:
-APP_PARENT=environment REWARD_FILE=/tmp/empty_reward.txt bash tests/test.sh
+APP_PARENT=environment REWARD_FILE=./empty_reward.txt bash tests/test.sh
 
 # 2. 参考解全量判分验证 — 通过 `solution/solve.sh` 将 `solution/reference_app/*.py`
-#    安装到独立目录 `/tmp/iiot_ref/app`，再对 `/tmp/iiot_ref` 运行判分 -> 6/6 PASS (exit=0, reward=1)
-TARGET_APP_DIR=/tmp/iiot_ref/app bash solution/solve.sh
-APP_PARENT=/tmp/iiot_ref REWARD_FILE=/tmp/ref_reward.txt bash tests/test.sh
+#    安装到独立目录 `./tmp_ref/app`，再对 `./tmp_ref` 运行判分 -> 6/6 PASS (exit=0, reward=1)
+TARGET_APP_DIR=./tmp_ref/app bash solution/solve.sh
+APP_PARENT=./tmp_ref REWARD_FILE=./ref_reward.txt bash tests/test.sh
 
-# 跨平台 Python 等效命令（无需 bash，Windows/Linux 通用）:
-python -c "import shutil, pathlib; dst = pathlib.Path('/tmp/iiot_ref/app'); shutil.rmtree(dst, ignore_errors=True); shutil.copytree('solution/reference_app', dst)"
-PYTHONPATH=/tmp/iiot_ref python -m pytest tests/test_outputs.py -v
+# 无 bash 环境（如 Windows PowerShell）等效命令：先将 solution/reference_app 复制到 ./tmp_ref/app，再运行：
+PYTHONPATH=./tmp_ref python -m pytest tests/test_outputs.py -v
 ```
 
 ### 路径 B：Docker 容器（Harbor 标准路径 `/app/app`）验证
@@ -42,11 +41,10 @@ PYTHONPATH=/tmp/iiot_ref python -m pytest tests/test_outputs.py -v
 docker build -f environment/Dockerfile -t edgetelemetry-17071 environment/
 
 # 空提交基线（容器内 /app/app 未经 solve.sh 修改 -> reward=0）:
-docker run --rm -v "$PWD/tests:/tests:ro" edgetelemetry-17071 bash /tests/test.sh
+docker run --rm -v ./tests:/tests:ro edgetelemetry-17071 bash /tests/test.sh
 
-# 参考解验证（先执行 /solution/solve.sh 将 solution/reference_app/*.py 覆盖至 /app/app -> reward=1）:
-docker run --rm -v "$PWD/solution:/solution:ro" -v "$PWD/tests:/tests:ro" edgetelemetry-17071 \
-  bash -c "bash /solution/solve.sh && bash /tests/test.sh"
+# 参考解验证（先在容器内执行 /solution/solve.sh 将 solution/reference_app/*.py 覆盖至 /app/app，再执行 /tests/test.sh -> reward=1）:
+docker run --rm -v ./solution:/solution:ro -v ./tests:/tests:ro edgetelemetry-17071 /bin/sh -e -c "/solution/solve.sh && /tests/test.sh"
 ```
 
 ### 路径 C：审计、变异测试、反作弊与结构校验
@@ -78,4 +76,4 @@ python audit/verify_harbor_layout.py
 2. **宿主机相关的实测运行快照（`byte_reproducible: false`，非逐字节复现）**：
    - `audit/model_trial_trace.jsonl`、`audit/reference_metrics.json`、`audit/mutation_report.json`、`audit/anti_cheat_audit.md` 及 `audit/logs/*.log` 均为离线分阶段试做/审计脚本在交付宿主机上的一次**真实运行快照**。
    - 其中 UTC 时间戳（`timestamp_iso`）、墙钟耗时（`wait_ms` / `elapsed_ms`）、绝对吞吐（`events/s`）、P95 延迟与 RSS 内存随运行时间与宿主机 CPU/磁盘/OS 变化，**不声明为逐字节可复现**；但所有 SLA 门槛（`>= 5,000 events/s`、`>= 8x` 提速、`< 25ms` P95、`< 128 MB` RSS）及通过结论均可稳定复现。
-   - `audit/model_trial_trace.jsonl` 每条记录均显式标注 `trial_kind: "live_staged_harness_snapshot"`、`byte_reproducible: false`、`code_loaded`（加载目录）以及 `token_accounting: "char_div_4_estimate"`（明确说明 token 数为离线脚本基于字符数 `chars // 4` 的透明估算，非云端 API 计费日志）。
+   - `audit/model_trial_trace.jsonl` 每条记录均显式标注 `trial_kind: "live_staged_harness_snapshot"`、`byte_reproducible: false`、`code_loaded`（加载目录）以及 `estimate_method: "chars_div_4"`（明确说明输入输出 token 规模为离线脚本基于字符数 `chars // 4` 的透明估算，非云端模型计费日志）。

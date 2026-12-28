@@ -29,7 +29,7 @@
 ### Round 3 — Linux Container Hygiene, Reproducibility Boundary & Provenance Decoupling
 - Normalized `solution/solve.sh` and `tests/test.sh` to strict Unix LF (`\n`), enforced `*.sh text eol=lf` in `.gitattributes`, marked both executable (`100755`) in git index, and made `tests/test.sh` auto-detect `python3`/`python`.
 - Explicitly separated baseline (`environment/app/`) vs reference (`solution/solve.sh` -> `solution/reference_app/`) reproduction commands for local Python, Harbor shell scripts, and Docker container runs.
-- Explicitly labeled `audit/model_trial_trace.jsonl` (`trial_kind: "live_staged_harness_snapshot"`, `byte_reproducible: false`, `token_accounting: "char_div_4_estimate"`, `code_loaded`), `audit/reference_metrics.json`, `audit/mutation_report.json`, and `audit/anti_cheat_audit.md` as live-run host snapshots rather than byte-reproducible artifacts.
+- Explicitly labeled `audit/model_trial_trace.jsonl` (`trial_kind: "live_staged_harness_snapshot"`, `byte_reproducible: false`, `estimate_method: "chars_div_4"`, `code_loaded`), `audit/reference_metrics.json`, `audit/mutation_report.json`, and `audit/anti_cheat_audit.md` as live-run host snapshots rather than byte-reproducible artifacts.
 - Decoupled `audit/verify_harbor_layout.py` and `audit/provenance_manifest.json` so strict SHA-256 verification applies to the 39 static source files (`static_bundle_sha256`), while the 7 live-run snapshots are validated on presence, schema, `byte_reproducible: false` labeling, and pass/fail verdicts — ensuring re-running all audit scripts in sequence never breaks `verify_harbor_layout.py`.
 
 ---

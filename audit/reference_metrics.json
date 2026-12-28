@@ -1,6 +1,6 @@
 {
   "task_id": 17071,
-  "recorded_at_utc": "2026-12-28T12:19:57.197029Z",
+  "recorded_at_utc": "2026-12-28T12:27:06.487478Z",
   "reproducibility": {
     "run_type": "live_host_benchmark_snapshot",
     "byte_reproducible": false,
@@ -15,11 +15,11 @@
   "apples_to_apples_1500_events": {
     "baseline": {
       "events_submitted": 1500,
-      "elapsed_sec": 9.4174,
-      "throughput_eps": 159.28,
-      "p95_batch_ms": 1707.049,
-      "rss_start_mb": 22.16,
-      "rss_end_mb": 22.77,
+      "elapsed_sec": 3.1683,
+      "throughput_eps": 473.44,
+      "p95_batch_ms": 559.285,
+      "rss_start_mb": 22.23,
+      "rss_end_mb": 23.05,
       "metrics": {
         "total_rows": 1461,
         "cold_rollup_rows": 0,
@@ -32,11 +32,11 @@
     },
     "reference": {
       "events_submitted": 1500,
-      "elapsed_sec": 0.0092,
-      "throughput_eps": 162415.0,
-      "p95_batch_ms": 1.868,
-      "rss_start_mb": 22.27,
-      "rss_end_mb": 23.11,
+      "elapsed_sec": 0.0096,
+      "throughput_eps": 156646.51,
+      "p95_batch_ms": 2.079,
+      "rss_start_mb": 22.3,
+      "rss_end_mb": 23.04,
       "metrics": {
         "total_rows": 1461,
         "cold_rollup_rows": 0,
@@ -49,16 +49,16 @@
         "rollup_db_fallbacks": 0
       }
     },
-    "throughput_speedup_x": 1019.68,
+    "throughput_speedup_x": 330.87,
     "sql_statement_reduction_x": 87.0
   },
   "reference_sla_15000_events": {
     "events_submitted": 15000,
-    "elapsed_sec": 0.2226,
-    "throughput_eps": 67383.57,
-    "p95_batch_ms": 13.531,
-    "rss_start_mb": 25.39,
-    "rss_end_mb": 29.73,
+    "elapsed_sec": 0.1668,
+    "throughput_eps": 89951.03,
+    "p95_batch_ms": 7.337,
+    "rss_start_mb": 25.27,
+    "rss_end_mb": 29.6,
     "metrics": {
       "total_rows": 14531,
       "cold_rollup_rows": 0,
